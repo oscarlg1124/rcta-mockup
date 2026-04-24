@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instalaciones — Real Club de Tenis Avilés</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1f3d; --ink-soft: #1e3a5f; --grass: #2d5a8a; --grass-deep: #123a6b;
+    --cream: #eef2f7; --cream-warm: #dde5ef; --paper: #fafbfc;
+    --gold: #a8875a; --gold-soft: #d4b98a; --line: rgba(10,31,61,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Work Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+  .topbar { background: var(--grass-deep); color: var(--cream); padding: 8px 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .topbar-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; }
+  .topbar a { color: var(--cream); text-decoration: none; opacity: 0.85; }
+  header { background: rgba(251, 248, 241, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1320px; margin: 0 auto; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px; }
+  nav.primary { display: flex; gap: 36px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  nav.primary a { color: var(--ink); text-decoration: none; padding: 4px 0; }
+  .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink); }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  .brand-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-soft); margin-top: 3px; letter-spacing: 0.1em; }
+  .brand-crest { width: 52px; height: 52px; margin-bottom: 4px; }
+  .header-actions { display: flex; gap: 12px; justify-content: flex-end; }
+  .btn { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; padding: 12px 22px; border: 1px solid var(--grass-deep); background: transparent; color: var(--grass-deep); text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+  .btn:hover { background: var(--grass-deep); color: var(--cream); }
+  .btn-primary { background: var(--grass-deep); color: var(--cream); }
+
+  .page-head { padding: 120px 40px 60px; max-width: 1320px; margin: 0 auto; }
+  .breadcrumb { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .breadcrumb a { color: var(--gold); text-decoration: none; }
+  .page-head h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6.5vw, 96px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .page-head h1 em { font-style: italic; color: var(--grass); font-weight: 300; }
+  .page-head p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    max-width: 640px;
+    margin-top: 24px;
+    color: var(--ink-soft);
+  }
+
+  .facility-block {
+    max-width: 1320px;
+    margin: 80px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .facility-block.reverse { direction: rtl; }
+  .facility-block.reverse > * { direction: ltr; }
+  .facility-img {
+    aspect-ratio: 4/3;
+    background-size: cover;
+    background-position: center;
+  }
+  .facility-kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .facility-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .facility-title em { font-style: italic; color: var(--grass); font-weight: 300; }
+  .facility-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .facility-specs {
+    list-style: none;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .facility-specs li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .facility-specs li span:first-child {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .facility-specs li span:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+  }
+
+  .cta-band {
+    background: var(--grass-deep);
+    color: var(--cream);
+    padding: 100px 40px;
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    max-width: 720px;
+    margin: 0 auto 32px;
+  }
+  .cta-band h2 em { font-style: italic; color: var(--gold-soft); font-weight: 300; }
+  .btn-light { background: var(--cream); border-color: var(--cream); color: var(--grass-deep); }
+  .btn-light:hover { background: var(--gold); border-color: var(--gold); }
+
+  footer { background: var(--ink); color: var(--cream); padding: 40px; text-align: center; font-size: 13px; opacity: 0.9; }
+  footer a { color: var(--gold-soft); text-decoration: none; }
+
+  @media (max-width: 1024px) {
+    nav.primary { display: none; }
+    .facility-block { grid-template-columns: 1fr; gap: 32px; }
+    .facility-block.reverse { direction: ltr; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { padding: 18px 24px; gap: 20px; }
+    .page-head { padding: 60px 24px 40px; }
+    .facility-block { padding: 0 24px; margin: 48px auto; }
+    .cta-band { padding: 60px 24px; }
+    .header-actions .btn:not(.btn-primary) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><span>San Cristóbal de Entrevías · Avilés</span></div>
+    <div><a href="#">Área de socios →</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <nav class="primary">
+      <a href="index.html">El Club</a>
+      <a href="instalaciones.html">Instalaciones</a>
+      <a href="index.html#actividades">Actividades</a>
+      <a href="index.html#hosteleria">Hostelería</a>
+    </nav>
+    <a href="index.html" class="brand">
+      <svg class="brand-crest" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="24" stroke="#0a1f3d" stroke-width="1"/>
+        <circle cx="26" cy="26" r="20" stroke="#a8875a" stroke-width="0.5"/>
+        <path d="M26 10 L26 42 M10 26 L42 26" stroke="#0a1f3d" stroke-width="0.5" opacity="0.4"/>
+        <text x="26" y="21" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#0a1f3d">Real</text>
+        <text x="26" y="32" text-anchor="middle" font-family="Fraunces, serif" font-size="12" font-weight="500" fill="#0a1f3d">RCTA</text>
+        <text x="26" y="41" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#a8875a">1956</text>
+      </svg>
+      <span class="brand-name">Real Club de Tenis</span>
+      <span class="brand-sub">Avilés · desde 1956</span>
+    </a>
+    <div class="header-actions">
+      <a href="reservas.html" class="btn">Reservar pista</a>
+      <a href="hazte-socio.html" class="btn btn-primary">Hazte socio</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="breadcrumb"><a href="index.html">Club</a> / Instalaciones</div>
+  <h1>Doce mil metros<br>cuadrados de <em>club</em>.</h1>
+  <p>Cada rincón ha sido cuidado con la misma atención durante casi siete décadas: pistas, piscinas, salones sociales y espacios para la familia.</p>
+</div>
+
+<div class="facility-block">
+  <div class="facility-img" style="background-image: url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=1200&q=80');"></div>
+  <div>
+    <div class="facility-kicker">— 01 / Tenis exterior</div>
+    <h2 class="facility-title">Ocho pistas de <em>tierra batida</em></h2>
+    <p class="facility-desc">Nuestra seña de identidad. Mantenidas artesanalmente cada mañana, las pistas de tierra batida ofrecen el juego más noble del tenis en un entorno abierto y luminoso.</p>
+    <ul class="facility-specs">
+      <li><span>Número de pistas</span><span>8</span></li>
+      <li><span>Superficie</span><span>Tierra batida</span></li>
+      <li><span>Iluminación</span><span>LED hasta las 22:30</span></li>
+      <li><span>Horario</span><span>8:00 – 22:30</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="facility-block reverse">
+  <div class="facility-img" style="background-image: url('https://images.unsplash.com/photo-1624555130581-1d9cca783bc0?w=1200&q=80');"></div>
+  <div>
+    <div class="facility-kicker">— 02 / Tenis cubierto</div>
+    <h2 class="facility-title">Dos pistas <em>cubiertas</em> de superficie rápida</h2>
+    <p class="facility-desc">Para que la lluvia no detenga la partida. Dos pistas de superficie sintética bajo techo, con iluminación óptima y espacio para que el juego no se interrumpa nunca.</p>
+    <ul class="facility-specs">
+      <li><span>Número de pistas</span><span>2</span></li>
+      <li><span>Superficie</span><span>Pista rápida sintética</span></li>
+      <li><span>Cubierta</span><span>Sí, todo el año</span></li>
+      <li><span>Horario</span><span>8:00 – 22:30</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="facility-block">
+  <div class="facility-img" style="background-image: url('https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1200&q=80');"></div>
+  <div>
+    <div class="facility-kicker">— 03 / Pádel</div>
+    <h2 class="facility-title">Cuatro pistas de pádel <em>panorámicas</em></h2>
+    <p class="facility-desc">Pistas de cristal panorámico homologadas para competición, con césped artificial de última generación y iluminación LED perimetral.</p>
+    <ul class="facility-specs">
+      <li><span>Número de pistas</span><span>4</span></li>
+      <li><span>Superficie</span><span>Césped artificial profesional</span></li>
+      <li><span>Cristal</span><span>Panorámico 12mm</span></li>
+      <li><span>Horario</span><span>8:00 – 22:30</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="facility-block reverse">
+  <div class="facility-img" style="background-image: url('https://images.unsplash.com/photo-1540206395-68808572332f?w=1200&q=80');"></div>
+  <div>
+    <div class="facility-kicker">— 04 / Piscina</div>
+    <h2 class="facility-title">El <em>verano</em> del club</h2>
+    <p class="facility-desc">Piscina olímpica con zona infantil independiente y un solárium amplio donde se vive buena parte del verano en Avilés. Servicio de bar en temporada.</p>
+    <ul class="facility-specs">
+      <li><span>Piscina principal</span><span>25m, 6 calles</span></li>
+      <li><span>Piscina infantil</span><span>Con juegos acuáticos</span></li>
+      <li><span>Temporada</span><span>Junio – Septiembre</span></li>
+      <li><span>Solárium</span><span>1.200 m²</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Venga a <em>verlo</em> en persona.</h2>
+  <a href="hazte-socio.html" class="btn btn-light">Concertar una visita</a>
+</div>
+
+<footer>
+  <p>Real Club de Tenis Avilés · <a href="index.html">Volver al inicio</a></p>
+</footer>
+
+</body>
+</html>

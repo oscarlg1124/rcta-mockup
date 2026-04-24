@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Club de Tenis Avilés — Desde 1956</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1f3d;
+    --ink-soft: #1e3a5f;
+    --grass: #2d5a8a;
+    --grass-deep: #123a6b;
+    --cream: #eef2f7;
+    --cream-warm: #dde5ef;
+    --paper: #fafbfc;
+    --gold: #a8875a;
+    --gold-soft: #d4b98a;
+    --clay: #4a90c8;
+    --line: rgba(10, 31, 61, 0.12);
+    --line-strong: rgba(10, 31, 61, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--grass-deep);
+    color: var(--cream);
+    padding: 8px 0;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-left { display: flex; gap: 28px; }
+  .topbar a { color: var(--cream); text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+  .topbar a:hover { opacity: 1; }
+  .topbar-right { display: flex; gap: 24px; align-items: center; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    background: rgba(251, 248, 241, 0.95);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  nav.primary {
+    display: flex;
+    gap: 36px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  nav.primary a {
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  nav.primary a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  nav.primary a:hover { color: var(--grass-deep); }
+  nav.primary a:hover::after { width: 100%; }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-crest {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 4px;
+  }
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .brand-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    letter-spacing: 0.1em;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .btn {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 12px 22px;
+    border: 1px solid var(--grass-deep);
+    background: transparent;
+    color: var(--grass-deep);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-block;
+  }
+  .btn:hover {
+    background: var(--grass-deep);
+    color: var(--cream);
+  }
+  .btn-primary {
+    background: var(--grass-deep);
+    color: var(--cream);
+  }
+  .btn-primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--grass-deep);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(26, 46, 31, 0.75) 0%, rgba(18, 58, 107, 0.5) 60%, rgba(26, 46, 31, 0.85) 100%),
+      url('https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=2000&q=80') center/cover;
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 80px;
+    align-items: end;
+  }
+  .hero-content { max-width: 680px; animation: fadeUp 1.2s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold-soft);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold-soft);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6.5vw, 92px);
+    font-weight: 400;
+    line-height: 1.02;
+    color: var(--cream);
+    letter-spacing: -0.015em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-soft);
+  }
+  .hero p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: rgba(244, 239, 228, 0.85);
+    max-width: 540px;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-light {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--grass-deep);
+  }
+  .btn-light:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: rgba(238, 242, 247, 0.5);
+    color: var(--cream);
+  }
+  .btn-ghost:hover {
+    background: rgba(238, 242, 247, 0.08);
+    border-color: var(--cream);
+  }
+
+  .hero-meta {
+    color: var(--cream);
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .hero-meta-item { margin-bottom: 20px; }
+  .hero-meta-label {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 4px;
+  }
+  .hero-meta-value {
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section {
+    padding: 120px 40px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 72px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--grass);
+    font-weight: 300;
+  }
+
+  /* ===== QUICK ACTIONS ===== */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .quick-card {
+    background: var(--paper);
+    padding: 60px 48px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: background 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    justify-content: space-between;
+  }
+  .quick-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--grass-deep);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+    z-index: 0;
+  }
+  .quick-card:hover::before { transform: translateY(0); }
+  .quick-card:hover { color: var(--cream); }
+  .quick-card:hover .quick-arrow { color: var(--gold-soft); }
+  .quick-card:hover .quick-num { color: var(--gold-soft); }
+  .quick-card > * { position: relative; z-index: 1; }
+
+  .quick-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .quick-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold);
+    transition: color 0.4s;
+  }
+  .quick-arrow {
+    font-size: 28px;
+    transition: color 0.4s, transform 0.4s;
+  }
+  .quick-card:hover .quick-arrow { transform: translate(6px, -6px); }
+
+  .quick-title {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .quick-title em { font-style: italic; font-weight: 300; }
+  .quick-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    opacity: 0.85;
+    max-width: 400px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .about-img {
+    aspect-ratio: 4/5;
+    background:
+      linear-gradient(180deg, rgba(10,31,61,0.1), rgba(10,31,61,0.25)),
+      url('https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?w=1200&q=80') center/cover;
+    position: relative;
+  }
+  .about-img::after {
+    content: 'EST. 1956';
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+  }
+  .about-text { padding-top: 20px; }
+  .about-text h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .about-text h2 em { font-style: italic; color: var(--grass); font-weight: 300; }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--grass-deep);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ===== FACILITIES ===== */
+  .facilities-section { background: var(--cream); }
+  .facilities-section-wrap {
+    padding: 120px 40px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .facilities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .fac-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .fac-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -20px rgba(10, 31, 61, 0.2);
+  }
+  .fac-img {
+    aspect-ratio: 4/3;
+    background-size: cover;
+    background-position: center;
+  }
+  .fac-img-1 { background-image: linear-gradient(180deg, rgba(10,31,61,0.1), rgba(10,31,61,0.18)), url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=800&q=80'); }
+  .fac-img-2 { background-image: linear-gradient(180deg, rgba(10,31,61,0.1), rgba(10,31,61,0.18)), url('https://images.unsplash.com/photo-1624555130581-1d9cca783bc0?w=800&q=80'); }
+  .fac-img-3 { background-image: linear-gradient(180deg, rgba(10,31,61,0.1), rgba(10,31,61,0.18)), url('https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&q=80'); }
+  .fac-img-4 { background-image: linear-gradient(180deg, rgba(10,31,61,0.1), rgba(10,31,61,0.18)), url('https://images.unsplash.com/photo-1540206395-68808572332f?w=800&q=80'); }
+
+  .fac-body { padding: 28px; }
+  .fac-kicker {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .fac-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .fac-meta {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  /* ===== NEWS ===== */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+  }
+  .news-card { text-decoration: none; color: var(--ink); display: block; }
+  .news-img {
+    aspect-ratio: 4/3;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .news-img-inner {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .news-card:hover .news-img-inner { transform: scale(1.05); }
+
+  .news-img-1 .news-img-inner { background-image: url('https://images.unsplash.com/photo-1595435934819-5704d7d28ced?w=1000&q=80'); }
+  .news-img-2 .news-img-inner { background-image: url('https://images.unsplash.com/photo-1544537150-6e4b999de2a7?w=800&q=80'); }
+  .news-img-3 .news-img-inner { background-image: url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=800&q=80'); }
+
+  .news-date {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .news-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.005em;
+    transition: color 0.3s;
+  }
+  .news-card.featured .news-title { font-size: 36px; }
+  .news-card:hover .news-title { color: var(--grass); }
+  .news-excerpt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ===== JOIN CTA ===== */
+  .join-cta {
+    background: var(--grass-deep);
+    color: var(--cream);
+    padding: 0;
+    max-width: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .join-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+  }
+  .join-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 140px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .join-cta h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .join-cta h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-soft);
+  }
+  .join-right {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .join-right p {
+    font-size: 22px;
+    line-height: 1.5;
+    color: rgba(238,242,247,0.88);
+    margin-bottom: 32px;
+  }
+  .join-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+  .join-list li {
+    padding: 16px 0;
+    border-top: 1px solid rgba(238, 242, 247, 0.2);
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .join-list li:last-child { border-bottom: 1px solid rgba(238, 242, 247, 0.2); }
+  .join-list span:last-child {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 80px 40px 32px;
+  }
+  .footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(238, 242, 247, 0.15);
+  }
+  .footer-brand-name {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    opacity: 0.7;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--gold-soft);
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.75;
+    font-size: 14px;
+    transition: opacity 0.2s;
+  }
+  .footer-col a:hover { opacity: 1; }
+  .footer-bottom {
+    max-width: 1320px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.5;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    nav.primary { display: none; }
+    .header-inner { grid-template-columns: 1fr auto 1fr; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-meta { text-align: left; }
+    .quick-actions { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .facilities { grid-template-columns: repeat(2, 1fr); }
+    .news-grid { grid-template-columns: 1fr; }
+    .join-inner { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 72px 24px; }
+    .facilities-section-wrap { padding: 72px 24px; }
+    .header-inner { padding: 18px 24px; gap: 20px; }
+    .topbar-inner { padding: 0 24px; }
+    .topbar-left { gap: 16px; font-size: 10px; }
+    .header-actions .btn:first-child { display: none; }
+    .facilities { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr; gap: 20px; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero-inner { padding: 80px 24px; }
+    .quick-card { padding: 40px 28px; min-height: 280px; }
+    .quick-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span>San Cristóbal de Entrevías · Avilés</span>
+      <span style="opacity:0.5">·</span>
+      <span>+34 985 566 145</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Contacto</a>
+      <a href="#">Área de socios →</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <nav class="primary">
+      <a href="#club">El Club</a>
+      <a href="instalaciones.html">Instalaciones</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#hosteleria">Hostelería</a>
+    </nav>
+    <a href="index.html" class="brand">
+      <svg class="brand-crest" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="24" stroke="#0a1f3d" stroke-width="1"/>
+        <circle cx="26" cy="26" r="20" stroke="#a8875a" stroke-width="0.5"/>
+        <path d="M26 10 L26 42 M10 26 L42 26" stroke="#0a1f3d" stroke-width="0.5" opacity="0.4"/>
+        <text x="26" y="21" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#0a1f3d">Real</text>
+        <text x="26" y="32" text-anchor="middle" font-family="Fraunces, serif" font-size="12" font-weight="500" fill="#0a1f3d">RCTA</text>
+        <text x="26" y="41" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#a8875a">1956</text>
+      </svg>
+      <span class="brand-name">Real Club de Tenis</span>
+      <span class="brand-sub">Avilés · desde 1956</span>
+    </a>
+    <div class="header-actions">
+      <a href="reservas.html" class="btn">Reservar pista</a>
+      <a href="hazte-socio.html" class="btn btn-primary">Hazte socio</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0; max-width:none;">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow">Club fundado en 1956</div>
+      <h1>Tradición, <em>deporte</em><br>y vida en comunidad<br>junto al Nalón.</h1>
+      <p class="lead">Siete décadas cultivando el tenis, el pádel y la convivencia en un rincón privilegiado de Asturias. Descubra un club donde el juego es también un modo de vivir.</p>
+      <div class="hero-actions">
+        <a href="reservas.html" class="btn btn-light">Reservar pista</a>
+        <a href="hazte-socio.html" class="btn btn-ghost">Hazte socio →</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Pistas</div>
+        <div class="hero-meta-value">14</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Socios</div>
+        <div class="hero-meta-value">1.200+</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Años de historia</div>
+        <div class="hero-meta-value">68</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACTIONS -->
+<section id="acciones">
+  <div class="section-head">
+    <div class="section-num">— I / Accesos</div>
+    <h2 class="section-title">Empiece <em>aquí</em></h2>
+  </div>
+  <div class="quick-actions">
+    <a href="reservas.html" class="quick-card">
+      <div class="quick-top">
+        <span class="quick-num">01 · Socios</span>
+        <span class="quick-arrow">↗</span>
+      </div>
+      <div>
+        <div class="quick-title">Reservar <em>pista</em></div>
+        <p class="quick-desc">Tierra batida, dura cubierta, pádel y frontón. Consulte disponibilidad en tiempo real y reserve en un minuto.</p>
+      </div>
+    </a>
+    <a href="hazte-socio.html" class="quick-card">
+      <div class="quick-top">
+        <span class="quick-num">02 · Nuevos socios</span>
+        <span class="quick-arrow">↗</span>
+      </div>
+      <div>
+        <div class="quick-title">Hágase <em>socio</em></div>
+        <p class="quick-desc">Cuotas familiares, infantiles y de temporada. Disfrute de todas las instalaciones y del calendario completo de actividades.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="club">
+  <div class="about">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <div class="section-num" style="margin-bottom: 24px;">— II / El Club</div>
+      <h2>Un club con <em>alma</em>, no solo con pistas.</h2>
+      <p>Desde 1956, el Real Club de Tenis Avilés ha sido un punto de encuentro para generaciones de familias asturianas que comparten la pasión por el deporte y la vida al aire libre.</p>
+      <p>Nuestras instalaciones, cuidadas con esmero y en continua renovación, combinan la elegancia de un club tradicional con las comodidades que hoy espera el socio más exigente.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">14</div>
+          <div class="stat-label">Pistas de tenis y pádel</div>
+        </div>
+        <div>
+          <div class="stat-num">1956</div>
+          <div class="stat-label">Año de fundación</div>
+        </div>
+        <div>
+          <div class="stat-num">12k m²</div>
+          <div class="stat-label">De instalaciones</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<div class="facilities-section">
+  <div class="facilities-section-wrap">
+    <div class="section-head">
+      <div class="section-num">— III / Instalaciones</div>
+      <h2 class="section-title">Cada detalle, <em>pensado</em></h2>
+    </div>
+    <div class="facilities">
+      <div class="fac-card">
+        <div class="fac-img fac-img-1"></div>
+        <div class="fac-body">
+          <div class="fac-kicker">Tenis</div>
+          <div class="fac-title">Tierra batida</div>
+          <div class="fac-meta">8 pistas · al aire libre</div>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img fac-img-2"></div>
+        <div class="fac-body">
+          <div class="fac-kicker">Tenis cubierto</div>
+          <div class="fac-title">Pista rápida</div>
+          <div class="fac-meta">2 pistas · techadas</div>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img fac-img-3"></div>
+        <div class="fac-body">
+          <div class="fac-kicker">Pádel</div>
+          <div class="fac-title">Pistas de pádel</div>
+          <div class="fac-meta">4 pistas · cristal panorámico</div>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img fac-img-4"></div>
+        <div class="fac-body">
+          <div class="fac-kicker">Piscina</div>
+          <div class="fac-title">Área de verano</div>
+          <div class="fac-meta">Piscina y solárium</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section id="actividades">
+  <div class="section-head">
+    <div class="section-num">— IV / Actualidad</div>
+    <h2 class="section-title">Lo que pasa <em>en el club</em></h2>
+  </div>
+  <div class="news-grid">
+    <a href="#" class="news-card featured">
+      <div class="news-img news-img-1"><div class="news-img-inner"></div></div>
+      <div class="news-date">Abril · 2026</div>
+      <h3 class="news-title">XXXIV Torneo Ciudad de Avilés — Abiertas las inscripciones</h3>
+      <p class="news-excerpt">El torneo social más esperado del año vuelve con categorías absoluta, veteranos e infantil. Premios, cóctel de clausura y el mejor tenis del Principado.</p>
+    </a>
+    <a href="#" class="news-card">
+      <div class="news-img news-img-2"><div class="news-img-inner"></div></div>
+      <div class="news-date">Abril · 2026</div>
+      <h3 class="news-title">Escuela de verano: matrícula abierta para niños y jóvenes</h3>
+      <p class="news-excerpt">Nueve semanas, cuatro niveles y un equipo técnico con dos décadas de experiencia formando jugadores.</p>
+    </a>
+    <a href="#" class="news-card">
+      <div class="news-img news-img-3"><div class="news-img-inner"></div></div>
+      <div class="news-date">Marzo · 2026</div>
+      <h3 class="news-title">Renovación de la pista central: avances de obra</h3>
+      <p class="news-excerpt">El nuevo graderío y la iluminación LED estarán listos para la temporada estival. Le contamos los detalles.</p>
+    </a>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="join-cta">
+  <div class="join-inner">
+    <div class="join-left">
+      <div class="eyebrow">Hazte socio</div>
+      <h2>Un club para la <em>vida</em>,<br>no para una temporada.</h2>
+    </div>
+    <div class="join-right">
+      <p>Ser socio del RCTA es pertenecer a una comunidad que cuida sus tradiciones y mira al futuro con serenidad.</p>
+      <ul class="join-list">
+        <li><span>Cuota individual</span><span>desde 68 €/mes</span></li>
+        <li><span>Cuota familiar</span><span>desde 112 €/mes</span></li>
+        <li><span>Cuota juvenil</span><span>desde 38 €/mes</span></li>
+      </ul>
+      <a href="hazte-socio.html" class="btn btn-light">Solicitar información</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Real Club de Tenis Avilés</div>
+      <p class="footer-brand-desc">San Cristóbal de Entrevías, Avilés · Un club con solera desde 1956.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Club</h4>
+      <ul>
+        <li><a href="#">Historia</a></li>
+        <li><a href="#">Junta directiva</a></li>
+        <li><a href="instalaciones.html">Instalaciones</a></li>
+        <li><a href="#">Galería</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Socios</h4>
+      <ul>
+        <li><a href="reservas.html">Reservar pista</a></li>
+        <li><a href="hazte-socio.html">Hazte socio</a></li>
+        <li><a href="#">Área privada</a></li>
+        <li><a href="#">Normativa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li>San Cristóbal de Entrevías</li>
+        <li>33400 Avilés · Asturias</li>
+        <li>+34 985 566 145</li>
+        <li><a href="#">info@clubtenisaviles.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Real Club de Tenis Avilés</span>
+    <span>Aviso legal · Privacidad · Cookies</span>
+  </div>
+</footer>
+
+</body>
+</html>

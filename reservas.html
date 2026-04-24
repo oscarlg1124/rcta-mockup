@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva de pistas — Real Club de Tenis Avilés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1f3d;
+    --ink-soft: #1e3a5f;
+    --grass: #2d5a8a;
+    --grass-deep: #123a6b;
+    --cream: #eef2f7;
+    --cream-warm: #dde5ef;
+    --paper: #fafbfc;
+    --gold: #a8875a;
+    --gold-soft: #d4b98a;
+    --clay: #4a90c8;
+    --line: rgba(10, 31, 61, 0.12);
+    --line-strong: rgba(10, 31, 61, 0.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Header (compartido) */
+  .topbar { background: var(--grass-deep); color: var(--cream); padding: 8px 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .topbar-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; }
+  .topbar a { color: var(--cream); text-decoration: none; opacity: 0.85; }
+  header { background: rgba(251, 248, 241, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1320px; margin: 0 auto; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px; }
+  nav.primary { display: flex; gap: 36px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  nav.primary a { color: var(--ink); text-decoration: none; padding: 4px 0; }
+  nav.primary a:hover { color: var(--grass-deep); }
+  .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink); }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  .brand-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-soft); margin-top: 3px; letter-spacing: 0.1em; }
+  .brand-crest { width: 52px; height: 52px; margin-bottom: 4px; }
+  .header-actions { display: flex; gap: 12px; justify-content: flex-end; }
+  .btn { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; padding: 12px 22px; border: 1px solid var(--grass-deep); background: transparent; color: var(--grass-deep); text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+  .btn:hover { background: var(--grass-deep); color: var(--cream); }
+  .btn-primary { background: var(--grass-deep); color: var(--cream); }
+  .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* Page */
+  .page-head {
+    background: var(--grass-deep);
+    color: var(--cream);
+    padding: 100px 40px 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+  }
+  .page-head-inner { max-width: 1320px; margin: 0 auto; position: relative; }
+  .breadcrumb { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 20px; }
+  .breadcrumb a { color: var(--gold-soft); text-decoration: none; opacity: 0.8; }
+  .page-head h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .page-head h1 em { font-style: italic; color: var(--gold-soft); font-weight: 300; }
+  .page-head p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    max-width: 560px;
+    margin-top: 24px;
+    color: rgba(238,242,247,0.88);
+  }
+
+  .booking-section {
+    max-width: 1320px;
+    margin: -60px auto 100px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .booking-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(10, 31, 61, 0.2);
+  }
+
+  /* Stepper */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .step {
+    padding: 28px 32px;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.15em;
+  }
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-top: 4px;
+  }
+  .step.active { background: var(--cream); }
+
+  .booking-body { padding: 48px; }
+
+  /* Sport tabs */
+  .sport-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+  .sport-tab {
+    padding: 16px 32px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sport-tab.active {
+    border-bottom-color: var(--grass-deep);
+    color: var(--grass-deep);
+  }
+  .sport-tab:hover { color: var(--grass-deep); }
+
+  /* Date picker */
+  .date-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 40px;
+  }
+  .date-chip {
+    flex: 0 0 auto;
+    min-width: 100px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .date-chip:hover { border-color: var(--grass); }
+  .date-chip.active { background: var(--grass-deep); border-color: var(--grass-deep); color: var(--cream); }
+  .date-chip.active .date-num { color: var(--cream); }
+  .date-dow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .date-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 4px;
+    color: var(--ink);
+  }
+  .date-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  /* Grid */
+  .grid-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .grid-legend {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .dot-free { background: var(--paper); border: 1px solid var(--line); }
+  .dot-picked { background: var(--grass-deep); }
+  .dot-busy { background: var(--cream-warm); }
+
+  .court-grid {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+  .court-grid-inner {
+    display: grid;
+    grid-template-columns: 140px repeat(12, minmax(70px, 1fr));
+    min-width: 900px;
+  }
+  .gh {
+    padding: 14px 10px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: 500;
+  }
+  .gh:last-child { border-right: none; }
+  .gh-first { text-align: left; padding-left: 20px; }
+  .court-label {
+    padding: 18px 20px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .court-label:last-child { border-bottom: none; }
+  .court-name {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+  }
+  .court-surface {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .slot {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    min-height: 58px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .slot:last-child { border-right: none; }
+  .slot:hover { background: rgba(45, 90, 138, 0.08); }
+  .slot.busy { background: var(--cream-warm); cursor: not-allowed; }
+  .slot.busy::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, rgba(10,31,61,0.12) 3px, rgba(10,31,61,0.12) 4px);
+  }
+  .slot.picked { background: var(--grass-deep); }
+  .slot.picked::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-size: 18px;
+  }
+
+  /* Summary */
+  .summary {
+    margin-top: 40px;
+    padding: 32px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .summary-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .summary-text {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    margin-top: 8px;
+    line-height: 1.3;
+  }
+  .summary-text.empty { color: var(--ink-soft); font-style: italic; font-weight: 300; }
+
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 40px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  footer a { color: var(--gold-soft); text-decoration: none; }
+
+  @media (max-width: 1024px) {
+    nav.primary { display: none; }
+    .header-inner { grid-template-columns: 1fr auto 1fr; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { padding: 18px 24px; gap: 20px; }
+    .page-head { padding: 60px 24px 100px; }
+    .booking-section { padding: 0 24px; margin-bottom: 60px; }
+    .booking-body { padding: 28px 20px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--line); }
+    .sport-tab { padding: 14px 18px; font-size: 11px; }
+    .summary { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><span>San Cristóbal de Entrevías · Avilés</span></div>
+    <div><a href="#">Área de socios →</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <nav class="primary">
+      <a href="index.html">El Club</a>
+      <a href="instalaciones.html">Instalaciones</a>
+      <a href="index.html#actividades">Actividades</a>
+      <a href="index.html#hosteleria">Hostelería</a>
+    </nav>
+    <a href="index.html" class="brand">
+      <svg class="brand-crest" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="24" stroke="#0a1f3d" stroke-width="1"/>
+        <circle cx="26" cy="26" r="20" stroke="#a8875a" stroke-width="0.5"/>
+        <path d="M26 10 L26 42 M10 26 L42 26" stroke="#0a1f3d" stroke-width="0.5" opacity="0.4"/>
+        <text x="26" y="21" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#0a1f3d">Real</text>
+        <text x="26" y="32" text-anchor="middle" font-family="Fraunces, serif" font-size="12" font-weight="500" fill="#0a1f3d">RCTA</text>
+        <text x="26" y="41" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#a8875a">1956</text>
+      </svg>
+      <span class="brand-name">Real Club de Tenis</span>
+      <span class="brand-sub">Avilés · desde 1956</span>
+    </a>
+    <div class="header-actions">
+      <a href="reservas.html" class="btn btn-primary">Reservar pista</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="page-head-inner">
+    <div class="breadcrumb"><a href="index.html">Club</a> / Reserva de pistas</div>
+    <h1>Reserve su pista<br>en <em>un minuto</em></h1>
+    <p>Disponibilidad en tiempo real para tenis, pádel y frontón. Seleccione día, pista y horario a continuación.</p>
+  </div>
+</div>
+
+<div class="booking-section">
+  <div class="booking-card">
+    <div class="steps">
+      <div class="step active">
+        <div class="step-num">Paso 01</div>
+        <div class="step-title">Deporte y día</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Paso 02</div>
+        <div class="step-title">Pista y horario</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Paso 03</div>
+        <div class="step-title">Confirmación</div>
+      </div>
+    </div>
+
+    <div class="booking-body">
+      <!-- Sport -->
+      <div class="sport-tabs">
+        <button class="sport-tab active" data-sport="tenis">Tenis tierra</button>
+        <button class="sport-tab" data-sport="rapida">Tenis pista rápida</button>
+        <button class="sport-tab" data-sport="padel">Pádel</button>
+        <button class="sport-tab" data-sport="fronton">Frontón</button>
+      </div>
+
+      <!-- Dates -->
+      <div class="date-row" id="dateRow"></div>
+
+      <h3 class="grid-title">Disponibilidad — <span id="selectedDate">hoy</span></h3>
+      <div class="grid-legend">
+        <span><span class="legend-dot dot-free"></span>Disponible</span>
+        <span><span class="legend-dot dot-picked"></span>Su selección</span>
+        <span><span class="legend-dot dot-busy"></span>Ocupada</span>
+      </div>
+
+      <div class="court-grid">
+        <div class="court-grid-inner" id="courtGrid"></div>
+      </div>
+
+      <div class="summary">
+        <div>
+          <div class="summary-title">Resumen</div>
+          <div class="summary-text empty" id="summaryText">Seleccione una franja horaria para continuar</div>
+        </div>
+        <a href="#" class="btn btn-primary" id="confirmBtn" style="opacity:0.4; pointer-events:none;">Continuar →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Real Club de Tenis Avilés · <a href="index.html">Volver al inicio</a></p>
+</footer>
+
+<script>
+  // Dates
+  const dateRow = document.getElementById('dateRow');
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const dows = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const today = new Date();
+  let selectedDateIdx = 0;
+
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const chip = document.createElement('div');
+    chip.className = 'date-chip' + (i === 0 ? ' active' : '');
+    chip.innerHTML = `
+      <div class="date-dow">${i === 0 ? 'Hoy' : dows[d.getDay()]}</div>
+      <div class="date-num">${d.getDate()}</div>
+      <div class="date-month">${months[d.getMonth()]}</div>
+    `;
+    chip.dataset.idx = i;
+    chip.dataset.label = (i === 0 ? 'hoy' : `${dows[d.getDay()].toLowerCase()} ${d.getDate()} de ${months[d.getMonth()].toLowerCase()}`);
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedDateIdx = i;
+      document.getElementById('selectedDate').textContent = chip.dataset.label;
+      buildGrid();
+      clearSelection();
+    });
+    dateRow.appendChild(chip);
+  }
+
+  // Courts by sport
+  const courtsBySport = {
+    tenis: [
+      {name:'Pista 1', surface:'Tierra batida'},
+      {name:'Pista 2', surface:'Tierra batida'},
+      {name:'Pista 3', surface:'Tierra batida'},
+      {name:'Pista 4', surface:'Tierra batida'},
+      {name:'Pista 5', surface:'Tierra batida'},
+    ],
+    rapida: [
+      {name:'Pista 6', surface:'Pista rápida cubierta'},
+      {name:'Pista 7', surface:'Pista rápida cubierta'},
+    ],
+    padel: [
+      {name:'Pádel 1', surface:'Cristal panorámico'},
+      {name:'Pádel 2', surface:'Cristal panorámico'},
+      {name:'Pádel 3', surface:'Cristal panorámico'},
+      {name:'Pádel 4', surface:'Cristal panorámico'},
+    ],
+    fronton: [
+      {name:'Frontón', surface:'Al aire libre'},
+    ]
+  };
+  let currentSport = 'tenis';
+
+  document.querySelectorAll('.sport-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentSport = tab.dataset.sport;
+      buildGrid();
+      clearSelection();
+    });
+  });
+
+  // Build grid
+  const hours = ['08','09','10','11','12','13','16','17','18','19','20','21'];
+  function buildGrid() {
+    const grid = document.getElementById('courtGrid');
+    grid.innerHTML = '';
+    // Header
+    const empty = document.createElement('div');
+    empty.className = 'gh gh-first';
+    empty.textContent = 'Pista';
+    grid.appendChild(empty);
+    hours.forEach(h => {
+      const gh = document.createElement('div');
+      gh.className = 'gh';
+      gh.textContent = h + ':00';
+      grid.appendChild(gh);
+    });
+    // Rows
+    courtsBySport[currentSport].forEach((court, ci) => {
+      const label = document.createElement('div');
+      label.className = 'court-label';
+      label.innerHTML = `<span class="court-name">${court.name}</span><span class="court-surface">${court.surface}</span>`;
+      grid.appendChild(label);
+      hours.forEach((h, hi) => {
+        const slot = document.createElement('div');
+        // pseudo-random busy
+        const seed = (ci * 17 + hi * 31 + selectedDateIdx * 13) % 7;
+        const busy = seed < 2;
+        slot.className = 'slot' + (busy ? ' busy' : '');
+        slot.dataset.court = court.name;
+        slot.dataset.hour = h;
+        if (!busy) {
+          slot.addEventListener('click', () => {
+            document.querySelectorAll('.slot.picked').forEach(s => s.classList.remove('picked'));
+            slot.classList.add('picked');
+            const dateLabel = document.querySelector('.date-chip.active').dataset.label;
+            document.getElementById('summaryText').textContent =
+              `${court.name} (${court.surface}) — ${dateLabel}, ${h}:00 a ${String(parseInt(h)+1).padStart(2,'0')}:00`;
+            document.getElementById('summaryText').classList.remove('empty');
+            const btn = document.getElementById('confirmBtn');
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+          });
+        }
+        grid.appendChild(slot);
+      });
+    });
+  }
+
+  function clearSelection() {
+    document.getElementById('summaryText').textContent = 'Seleccione una franja horaria para continuar';
+    document.getElementById('summaryText').classList.add('empty');
+    const btn = document.getElementById('confirmBtn');
+    btn.style.opacity = '0.4';
+    btn.style.pointerEvents = 'none';
+  }
+
+  buildGrid();
+</script>
+
+</body>
+</html>

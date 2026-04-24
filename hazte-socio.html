@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazte socio — Real Club de Tenis Avilés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1f3d;
+    --ink-soft: #1e3a5f;
+    --grass: #2d5a8a;
+    --grass-deep: #123a6b;
+    --cream: #eef2f7;
+    --cream-warm: #dde5ef;
+    --paper: #fafbfc;
+    --gold: #a8875a;
+    --gold-soft: #d4b98a;
+    --clay: #4a90c8;
+    --line: rgba(10, 31, 61, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Work Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+
+  /* Header */
+  .topbar { background: var(--grass-deep); color: var(--cream); padding: 8px 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .topbar-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; }
+  .topbar a { color: var(--cream); text-decoration: none; opacity: 0.85; }
+  header { background: rgba(251, 248, 241, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1320px; margin: 0 auto; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px; }
+  nav.primary { display: flex; gap: 36px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  nav.primary a { color: var(--ink); text-decoration: none; padding: 4px 0; }
+  nav.primary a:hover { color: var(--grass-deep); }
+  .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink); }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  .brand-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-soft); margin-top: 3px; letter-spacing: 0.1em; }
+  .brand-crest { width: 52px; height: 52px; margin-bottom: 4px; }
+  .header-actions { display: flex; gap: 12px; justify-content: flex-end; }
+  .btn { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; padding: 12px 22px; border: 1px solid var(--grass-deep); background: transparent; color: var(--grass-deep); text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+  .btn:hover { background: var(--grass-deep); color: var(--cream); }
+  .btn-primary { background: var(--grass-deep); color: var(--cream); }
+  .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+  .btn-light { background: var(--cream); border-color: var(--cream); color: var(--grass-deep); }
+  .btn-light:hover { background: var(--gold); border-color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    background: var(--grass-deep);
+    color: var(--cream);
+    padding: 120px 40px 140px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,31,61,0.8) 0%, rgba(37,74,43,0.7) 100%),
+      url('https://images.unsplash.com/photo-1587385754085-3f9f73cd3eed?w=2000&q=80') center/cover;
+  }
+  .hero-inner { max-width: 1320px; margin: 0 auto; position: relative; max-width: 920px; }
+  .breadcrumb { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 24px; }
+  .breadcrumb a { color: var(--gold-soft); text-decoration: none; }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6.5vw, 96px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-soft); font-weight: 300; }
+  .hero p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-top: 32px;
+    max-width: 640px;
+    color: rgba(238,242,247,0.9);
+    line-height: 1.5;
+  }
+
+  /* Plans */
+  .plans {
+    max-width: 1320px;
+    margin: -80px auto 0;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .plan {
+    background: var(--paper);
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    transform: translateY(-20px);
+    box-shadow: 0 30px 60px -30px rgba(10, 31, 61, 0.35);
+  }
+  .plan-kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .plan.featured .plan-kicker { color: var(--gold-soft); }
+  .plan-ribbon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    font-weight: 500;
+  }
+  .plan-name {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .plan-name em { font-style: italic; font-weight: 300; }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .plan-price .num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .plan-price .per {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    opacity: 0.7;
+  }
+  .plan-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    opacity: 0.7;
+    margin-bottom: 32px;
+  }
+  .plan-features {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 32px;
+  }
+  .plan-features li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan.featured .plan-features li { border-color: rgba(244,239,228,0.15); }
+  .plan-features li:last-child { border-bottom: 1px solid var(--line); }
+  .plan.featured .plan-features li:last-child { border-bottom-color: rgba(244,239,228,0.15); }
+  .plan-features li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .plan .btn {
+    width: 100%;
+    text-align: center;
+  }
+  .plan.featured .btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .plan.featured .btn:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+  }
+
+  /* Benefits */
+  .benefits {
+    padding: 160px 40px 120px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .benefits-head { margin-bottom: 80px; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .benefits-head .kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .benefits-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .benefits-head h2 em { font-style: italic; color: var(--grass); font-weight: 300; }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .benefit-item {
+    border-top: 1px solid var(--line-strong, rgba(10,31,61,0.25));
+    padding-top: 28px;
+  }
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+  .benefit-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .benefit-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Form */
+  .form-section {
+    background: var(--cream);
+    padding: 140px 40px;
+  }
+  .form-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .form-intro h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .form-intro h2 em { font-style: italic; color: var(--grass); font-weight: 300; }
+  .form-intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .form-intro-contact {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .form-intro-contact strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .form-intro-contact span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    display: block;
+  }
+
+  .form {
+    background: var(--paper);
+    padding: 48px;
+    border: 1px solid var(--line);
+  }
+  .form-row { margin-bottom: 24px; }
+  .form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-bottom-color: var(--grass-deep);
+  }
+  .form-select { appearance: none; cursor: pointer; padding-right: 20px; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%230a1f3d' stroke-width='1'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right center; }
+  .form-textarea { min-height: 80px; resize: vertical; padding-top: 14px; }
+  .form .btn-primary {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+  }
+  .form-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .form-check input { margin-top: 4px; }
+
+  /* Footer */
+  footer { background: var(--ink); color: var(--cream); padding: 40px; text-align: center; font-size: 13px; opacity: 0.9; }
+  footer a { color: var(--gold-soft); text-decoration: none; }
+
+  @media (max-width: 1024px) {
+    nav.primary { display: none; }
+    .plans-grid { grid-template-columns: 1fr; gap: 24px; background: transparent; border: none; }
+    .plan.featured { transform: none; }
+    .benefits-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { padding: 18px 24px; gap: 20px; }
+    .hero { padding: 80px 24px 100px; }
+    .plans { padding: 0 24px; }
+    .plan { padding: 32px 24px; }
+    .benefits { padding: 80px 24px; }
+    .form-section { padding: 80px 24px; }
+    .form { padding: 28px 20px; }
+    .form-row.two { grid-template-columns: 1fr; }
+    .header-actions .btn:not(.btn-primary) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><span>San Cristóbal de Entrevías · Avilés</span></div>
+    <div><a href="#">Área de socios →</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <nav class="primary">
+      <a href="index.html">El Club</a>
+      <a href="instalaciones.html">Instalaciones</a>
+      <a href="index.html#actividades">Actividades</a>
+      <a href="index.html#hosteleria">Hostelería</a>
+    </nav>
+    <a href="index.html" class="brand">
+      <svg class="brand-crest" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="24" stroke="#0a1f3d" stroke-width="1"/>
+        <circle cx="26" cy="26" r="20" stroke="#a8875a" stroke-width="0.5"/>
+        <path d="M26 10 L26 42 M10 26 L42 26" stroke="#0a1f3d" stroke-width="0.5" opacity="0.4"/>
+        <text x="26" y="21" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#0a1f3d">Real</text>
+        <text x="26" y="32" text-anchor="middle" font-family="Fraunces, serif" font-size="12" font-weight="500" fill="#0a1f3d">RCTA</text>
+        <text x="26" y="41" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#a8875a">1956</text>
+      </svg>
+      <span class="brand-name">Real Club de Tenis</span>
+      <span class="brand-sub">Avilés · desde 1956</span>
+    </a>
+    <div class="header-actions">
+      <a href="reservas.html" class="btn">Reservar pista</a>
+      <a href="hazte-socio.html" class="btn btn-primary">Hazte socio</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb"><a href="index.html">Club</a> / Hazte socio</div>
+    <h1>Un club para<br>la <em>vida entera</em>.</h1>
+    <p>Ser socio del Real Club de Tenis Avilés es algo más que practicar deporte: es pertenecer a una comunidad con casi setenta años de historia compartida.</p>
+  </div>
+</div>
+
+<!-- PLANS -->
+<section class="plans">
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-kicker">Plan juvenil</div>
+      <div class="plan-name">Joven</div>
+      <div class="plan-price"><span class="num">38</span><span class="per">€/mes</span></div>
+      <div class="plan-note">Hasta 25 años · Cuota reducida</div>
+      <ul class="plan-features">
+        <li>Acceso total a instalaciones</li>
+        <li>Reservas con 48h de antelación</li>
+        <li>Descuento en Escuela</li>
+        <li>Participación en torneos sociales</li>
+      </ul>
+      <a href="#form" class="btn">Solicitar ingreso</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-ribbon">Recomendado</div>
+      <div class="plan-kicker">Plan familiar</div>
+      <div class="plan-name">Familia</div>
+      <div class="plan-price"><span class="num">112</span><span class="per">€/mes</span></div>
+      <div class="plan-note">2 adultos + hijos hasta 18 años</div>
+      <ul class="plan-features">
+        <li>Acceso total para toda la familia</li>
+        <li>Reservas prioritarias con 7 días</li>
+        <li>Escuela de menores incluida</li>
+        <li>Invitados gratis (4/mes)</li>
+        <li>Piscina y eventos sociales</li>
+      </ul>
+      <a href="#form" class="btn btn-primary">Solicitar ingreso</a>
+    </div>
+    <div class="plan">
+      <div class="plan-kicker">Plan individual</div>
+      <div class="plan-name">Individual</div>
+      <div class="plan-price"><span class="num">68</span><span class="per">€/mes</span></div>
+      <div class="plan-note">Socio adulto · Acceso completo</div>
+      <ul class="plan-features">
+        <li>Acceso total a instalaciones</li>
+        <li>Reservas con 5 días de antelación</li>
+        <li>Invitados gratis (2/mes)</li>
+        <li>Participación en todos los torneos</li>
+      </ul>
+      <a href="#form" class="btn">Solicitar ingreso</a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefits-head">
+    <div class="kicker">— Lo que incluye</div>
+    <h2>Más que pistas: una <em>forma de vida</em>.</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <div class="benefit-num">— 01</div>
+      <h3 class="benefit-title">Acceso completo todos los días</h3>
+      <p class="benefit-desc">Instalaciones abiertas de 8:00 a 22:30, los 365 días del año. Pistas cubiertas para los días de lluvia y piscina climatizada en invierno.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">— 02</div>
+      <h3 class="benefit-title">Escuela de tenis y pádel</h3>
+      <p class="benefit-desc">Programa técnico desde los 4 años hasta categoría sénior, impartido por nuestro equipo de profesionales titulados con décadas de trayectoria.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">— 03</div>
+      <h3 class="benefit-title">Calendario social completo</h3>
+      <p class="benefit-desc">Torneos internos, veladas temáticas, celebraciones navideñas y la tradicional fiesta de verano junto a la piscina.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">— 04</div>
+      <h3 class="benefit-title">Hostelería propia</h3>
+      <p class="benefit-desc">Restaurante y terraza abiertos a diario, con menús diarios y carta de temporada. Opción de reserva para celebraciones privadas.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">— 05</div>
+      <h3 class="benefit-title">Invitados y reciprocidad</h3>
+      <p class="benefit-desc">Cupos mensuales de invitados sin coste y acuerdos de reciprocidad con clubes hermanos en toda España.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">— 06</div>
+      <h3 class="benefit-title">Zona infantil cuidada</h3>
+      <p class="benefit-desc">Ludoteca, piscina para pequeños y programa de campamentos durante Navidad, Semana Santa y todo el verano.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form">
+  <div class="form-wrap">
+    <div class="form-intro">
+      <div class="plan-kicker">Solicitud de ingreso</div>
+      <h2>Cuéntenos un poco <em>sobre usted</em>.</h2>
+      <p>Le contactaremos en un plazo máximo de 48 horas para concertar una visita a las instalaciones y resolver todas sus dudas.</p>
+      <div class="form-intro-contact">
+        <strong>¿Prefiere llamar?</strong>
+        <span>+34 985 566 145 · de lunes a domingo</span>
+      </div>
+    </div>
+    <form class="form" onsubmit="event.preventDefault(); alert('Solicitud enviada. Le contactaremos en las próximas 48 horas.');">
+      <div class="form-row two">
+        <div>
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-input" required>
+        </div>
+        <div>
+          <label class="form-label">Apellidos</label>
+          <input type="text" class="form-input" required>
+        </div>
+      </div>
+      <div class="form-row two">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" required>
+        </div>
+        <div>
+          <label class="form-label">Teléfono</label>
+          <input type="tel" class="form-input" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Modalidad de interés</label>
+        <select class="form-select">
+          <option>Familiar — 112 €/mes</option>
+          <option>Individual — 68 €/mes</option>
+          <option>Juvenil — 38 €/mes</option>
+          <option>Aún no lo tengo claro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Comentarios (opcional)</label>
+        <textarea class="form-textarea" placeholder="Cuéntenos cualquier detalle que considere relevante..."></textarea>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" required>
+        <span>He leído y acepto la política de privacidad del Real Club de Tenis Avilés.</span>
+      </div>
+      <button type="submit" class="btn btn-primary">Enviar solicitud →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Real Club de Tenis Avilés · <a href="index.html">Volver al inicio</a></p>
+</footer>
+
+</body>
+</html>
